@@ -1,0 +1,43 @@
+#+title: PV112 project
+#+author: Marek Mračna
+
+* Warning
+This repo is one giant commit of a semestral project. It does not contain any assets but their intended paths are hardcoded into ~src/main.zig~. If you want to run the program, you need to populate the ~res~ folder yourself:
+- ~res/table.glb~ - https://skfb.ly/oywyR
+- ~res/spoon.glb~ - https://skfb.ly/ot7BS
+- ~res/mobile_phone.glb~ - https://skfb.ly/oosCE
+- ~res/newspaper.glb~ - https://skfb.ly/6ZUru
+- ~res/DifuseTransmissionPlant.glb~ - https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/DiffuseTransmissionPlant
+- ~res/DiffuseTransmissionTeacup.glb~ - https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/DiffuseTransmissionTeacup
+- ~res/WaterBottle.glb~ - https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/WaterBottle
+- ~res/mandarin/*~ - https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/MandarinOrange
+- ~res/skybox/foyer.hdr~ - any hdr skybox
+
+* About
+This project showcases the rendering of a 3D scene with multiple objects and lights.
+Most rendered objects are loaded using a custom glTF format loader.
+The fireflies in the plant model are animated using keyframes.
+A skybox is loaded from a radiance .hdr file. It is preprocessed and used for image-based lighting.
+There are several cone lights with smooth angular attenuation above the table.
+This project implements physically-based materials and is compatible with the basic glTF PBR materials
+and also with the ~KHR_diffuse_transmission~ extension.
+
+* Running
+The executable must be ran in the project directory, since it looks for a ~./res~ folder.
+
+Loading the scene can take some time (especially in debug builds),
+as the model loader needs to generate tangent vectors for some meshes.
+
+* Controls
+The camera can be moved by the WASD keys.
+Rotating the view is possible while holding the left mouse button.
+
+* Building
+This project is written in Zig.  Zig is a rapidly changing language, so the project will not compile
+on all versions of the compiler. It is recommended to use the ~0.14.0-dev.2577+271452d22~ version,
+which can be built from source, or downloaded as an executable from
+[https://machengine.org/docs/nominated-zig/#2024110-mach].
+
+For a debug build, run ~zig build~ in the project directory.
+For a release build optimized for speed, run ~zig build -Doptimize=ReleaseFast~.
+The built executable will be located in ~zig-out/bin~ and must be ran from the project directory.

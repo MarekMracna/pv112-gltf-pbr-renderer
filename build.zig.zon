@@ -1,0 +1,37 @@
+.{
+    .name = "project",
+    .version = "0.0.0",
+    .minimum_zig_version = "0.14.0",
+
+    .dependencies = .{
+        .zigglgen = .{
+            .url = "git+https://github.com/castholm/zigglgen#1c901bef6d312ef1814b8fce3c5a9e9e8e61ac2d",
+            .hash = "12209d8a018832bee15d9da29a12fa753d89b56cd843cdf1f39501546c6467e38ba1",
+        },
+        .@"mach-glfw" = .{
+            .url = "git+https://github.com/MarekMracna/mach-glfw#8827de735a08565f93cd568453fec32eeb33f87e",
+            .hash = "122066fbcfb1eb89eb6e6da6d41b0c29c877bfaf2a61704de85ac01a91f4b64537e5",
+        },
+        .pretty = .{
+            .url = "https://github.com/timfayz/pretty/archive/6fbc0d45b7d397b67db0b0af8f2e2000036f977f.tar.gz",
+            .hash = "12209290db27d058b481801cf9a79c706fb0c482e7f6378d50495750aae19524d4b7",
+        },
+        .zstbi = .{
+            //.path = "../../../dev/zstbi",
+            .url = "https://github.com/zig-gamedev/zstbi/archive/bcbd249f3f57fb84d6d76f1bc621c7bd3bfaa4a2.tar.gz",
+            .hash = "12208b7d15a730294a7d8ee3a9d3ef145e109f94d0a68be7f0ee282e0630ede093d5",
+        },
+        .@"mikk-tspace" = .{
+            .url = "https://github.com/MarekMracna/MikkTSpace-zig/archive/400672a586639a93c02d17d2e30a21be87b7feda.tar.gz",
+            .hash = "122009cd4a4d2af545ceeaa5a99209f2a9b4d95934b1f2cf1afd2d7abfbedcefeb60",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        // For example...
+        //"LICENSE",
+        //"README.md",
+    },
+}
